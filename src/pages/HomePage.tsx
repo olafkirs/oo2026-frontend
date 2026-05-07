@@ -43,6 +43,14 @@ function HomePage() {
       .then((data) => setSportlased(data));
   };
 
+  const lisaTulemus = (athleteId: number, spordiala: string, tulemus: number) => {
+  fetch(`http://localhost:8080/sportlased/${athleteId}/tulemused`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ spordiala, tulemus }),
+  }).then(() => getSportlased());
+};
+
   return (
     <div style={{ padding: "2rem", fontFamily: "Arial" }}>
       <h1>Kümnevõistlus</h1>
@@ -66,7 +74,7 @@ function HomePage() {
         </button>
       </div>
 
-      <AthleteList sportlased={sportlased} onKustuta={kustutaSportlane} />
+      <AthleteList sportlased={sportlased} onKustuta={kustutaSportlane} onLisaTulemus={lisaTulemus} />
     </div>
   );
 }
